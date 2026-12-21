@@ -1,0 +1,43 @@
+{
+  "name": "acc-tokenizer",
+  "version": "0.1.0",
+  "description": "Shared multi-model Rust N-API tokenizer package for Active Context Compression (ACC), with offline gzip vocabularies and chars/4 fallback.",
+  "type": "module",
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/a1398394385/acc-tokenizer.git"
+  },
+  "homepage": "https://github.com/a1398394385/acc-tokenizer#readme",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "assets/tokenizers",
+    "native/prebuilt"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build:native": "node ./native/build.mjs",
+    "test": "vitest --run --pool=forks --maxWorkers=1 --no-file-parallelism"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.8.0",
+    "vitest": "^4.1.0"
+  }
+}
