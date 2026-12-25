@@ -34,6 +34,14 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+
       - name: Upgrade npm for OIDC Trusted Publishing
         run: npm install -g npm@latest
 
@@ -53,9 +61,14 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Build Linux native tokenizer
+        run: pnpm run build:native
+
       - name: Typecheck
         run: pnpm run typecheck
 
-      # 预编译产物仅含 darwin-arm64.node，原生后端单测在发布前的 macOS 本地验证；ubuntu-latest 负责快速构建与 OIDC 发版。
+      - name: Test (including Linux native binding)
+        run: pnpm run test
+
       - name: Publish package
         run: npm publish --provenance --access public --ignore-scripts
