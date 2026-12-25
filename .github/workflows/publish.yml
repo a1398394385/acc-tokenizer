@@ -16,8 +16,8 @@ concurrency:
 
 jobs:
   publish:
-    name: Build, typecheck, test, and publish
-    runs-on: macos-latest
+    name: Build, typecheck, and publish
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -56,8 +56,6 @@ jobs:
       - name: Typecheck
         run: pnpm run typecheck
 
-      - name: Test
-        run: pnpm run test
-
+      # 预编译产物仅含 darwin-arm64.node，原生后端单测在发布前的 macOS 本地验证；ubuntu-latest 负责快速构建与 OIDC 发版。
       - name: Publish package
         run: npm publish --provenance --access public --ignore-scripts
