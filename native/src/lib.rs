@@ -10,7 +10,7 @@ use napi_derive::napi;
 use rayon::prelude::*;
 use rustc_hash::FxHashMap;
 use tiktoken_rs::CoreBPE;
-use tokenizers::Tokenizer;
+use tokenizers::{EncodeOptions, Tokenizer};
 
 enum Backend {
     Hf(Tokenizer),
@@ -23,10 +23,12 @@ fn count_one(backend: &Backend, text: &str) -> Result<u32> {
     }
     match backend {
         Backend::Hf(tokenizer) => {
-            let enc = tokenizer
-                .encode_fast(text, false)
+            let options = EncodeOptions::no_specials();
+            let encodings = tokenizer
+                .encode(text, &options)
+                .wait()
                 .map_err(|e| Error::from_reason(format!("hf encode failed: {e}")))?;
-            Ok(enc.len() as u32)
+            Ok(encodings[0].ids().len() as u32)
         }
         Backend::Bpe(bpe) => Ok(bpe.encode_ordinary(text).len() as u32),
     }
@@ -76,7 +78,7 @@ impl NativeTokenizer {
         decoder
             .read_to_end(&mut bytes)
             .map_err(|e| Error::from_reason(format!("gunzip {path} failed: {e}")))?;
-        let tokenizer = Tokenizer::from_bytes(&bytes)
+        let tokenizer = tokenizers::from_bytes(&bytes)
             .map_err(|e| Error::from_reason(format!("load tokenizer {path} failed: {e}")))?;
         Ok(Self {
             backend: Arc::new(Backend::Hf(tokenizer)),
