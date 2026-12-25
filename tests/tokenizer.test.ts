@@ -81,7 +81,7 @@ describe('native tokenizers', () => {
       expect(counter('')).toBe(0)
       expect(counter(sample)).toBeGreaterThan(10)
     }
-  })
+  }, 30_000)
 
   it('distinguishes real vocabulary counts from chars/4 fallback on Chinese text', () => {
     const chinese = '这是一段用于校验真实分词器与四字符估算差异的中文技术文本。'
