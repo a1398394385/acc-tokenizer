@@ -10,19 +10,27 @@ export type AccTokenizerFamily =
   | 'qwen'
   | 'minimax'
   | 'grok'
+  | 'gemma'
+  | 'llama'
+  | 'seed'
+  | 'step'
   | 'claude'
   | 'gpt-o200k'
   | 'gpt-cl100k'
 
 /** 离线 HF `tokenizer.json.gz` 资产文件名映射。 */
 export const HF_TOKENIZER_FILES: Readonly<
-  Record<'deepseek' | 'glm' | 'qwen' | 'minimax' | 'grok', string>
+  Record<'deepseek' | 'glm' | 'qwen' | 'minimax' | 'grok' | 'gemma' | 'llama' | 'seed' | 'step', string>
 > = Object.freeze({
   deepseek: 'deepseek-v4.tokenizer.json.gz',
   glm: 'glm-5.tokenizer.json.gz',
   qwen: 'qwen-3.6.tokenizer.json.gz',
   minimax: 'minimax-m2.tokenizer.json.gz',
   grok: 'grok-2.tokenizer.json.gz',
+  gemma: 'gemma-3.tokenizer.json.gz',
+  llama: 'llama-3.1.tokenizer.json.gz',
+  seed: 'seed-oss.tokenizer.json.gz',
+  step: 'step-3.5.tokenizer.json.gz',
 })
 
 /**
@@ -60,6 +68,10 @@ export function resolveFamily(modelId: string | undefined): AccTokenizerFamily |
   if (leaf.startsWith('qwen') || leaf.startsWith('qwq')) return 'qwen'
   if (leaf.startsWith('minimax')) return 'minimax'
   if (leaf.startsWith('grok')) return 'grok'
+  if (leaf.startsWith('gemma') || leaf.startsWith('gemini')) return 'gemma'
+  if (leaf.startsWith('llama')) return 'llama'
+  if (leaf.startsWith('seed') || leaf.startsWith('doubao')) return 'seed'
+  if (leaf.startsWith('step')) return 'step'
   if (leaf.startsWith('claude')) return 'claude'
   if (leaf.startsWith('gpt-3.5') || /^gpt-4(?:$|-0|-32k|-turbo|-vision)/.test(leaf)) {
     return 'gpt-cl100k'

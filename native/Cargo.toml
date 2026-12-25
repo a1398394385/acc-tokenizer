@@ -14,7 +14,7 @@ napi-derive = "2"
 rayon = "1"
 rustc-hash = "1"
 tiktoken-rs = "0.6"
-tokenizers = { version = "1.0", default-features = false, features = ["bpe", "normalizers", "regex", "convert"] }
+tokenizers = { version = "1.0", default-features = false, features = ["bpe", "normalizers", "regex"] }
 
 [build-dependencies]
 napi-build = "2"

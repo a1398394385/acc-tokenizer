@@ -1,6 +1,6 @@
 {
   "name": "acc-tokenizer",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Shared multi-model Rust N-API tokenizer package for Active Context Compression (ACC), with offline gzip vocabularies and chars/4 fallback.",
   "type": "module",
   "license": "MIT",

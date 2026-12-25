@@ -68,7 +68,11 @@ function tryBuildNativeCounter(family: AccTokenizerFamily): AccTokenCounter | nu
         case 'glm':
         case 'qwen':
         case 'minimax':
-        case 'grok': {
+        case 'grok':
+        case 'gemma':
+        case 'llama':
+        case 'seed':
+        case 'step': {
           const assetPath = resolve(TOKENIZER_ASSETS_DIR, HF_TOKENIZER_FILES[family])
           return binding.NativeTokenizer.fromHfGzip(assetPath)
         }

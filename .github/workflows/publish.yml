@@ -15,8 +15,61 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  build-native:
+    name: Build native (${{ matrix.os }})
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact: native-tokenizer-linux-x64
+            file: native-tokenizer.linux-x64.node
+          - os: windows-latest
+            artifact: native-tokenizer-win32-x64
+            file: native-tokenizer.win32-x64.node
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.30.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: native
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build native tokenizer
+        run: pnpm run build:native
+
+      - name: Test native binding
+        run: pnpm run test
+
+      - name: Upload native artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: native/prebuilt/${{ matrix.file }}
+          if-no-files-found: error
+
   publish:
-    name: Build, typecheck, and publish
+    name: Publish package
+    needs: build-native
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -34,14 +87,6 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
 
-      - name: Setup Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: native
-
       - name: Upgrade npm for OIDC Trusted Publishing
         run: npm install -g npm@latest
 
@@ -55,19 +100,31 @@ jobs:
             exit 1
           fi
 
+      - name: Download Linux native artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: native-tokenizer-linux-x64
+          path: native/prebuilt
+
+      - name: Download Windows native artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: native-tokenizer-win32-x64
+          path: native/prebuilt
+
+      - name: Verify prebuilt binaries
+        run: ls -lh native/prebuilt
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build
         run: pnpm run build
 
-      - name: Build Linux native tokenizer
-        run: pnpm run build:native
-
       - name: Typecheck
         run: pnpm run typecheck
 
-      - name: Test (including Linux native binding)
+      - name: Test (Linux native binding)
         run: pnpm run test
 
       - name: Publish package

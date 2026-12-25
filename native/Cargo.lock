@@ -1385,17 +1385,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tk-convert"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b0f1d01982c7518aad345d974c827a9a5bd9ab941a202cef7029e100c8d44bb4"
-dependencies = [
- "bitcannon",
- "serde_json",
- "thiserror",
-]
-
-[[package]]
 name = "tk-encode"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1435,7 +1424,6 @@ version = "1.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6fa997010043d6c418dd332b62c93dbe4b4f1a024cf0255d6f9e7297c7aa9b5b"
 dependencies = [
- "tk-convert",
  "tk-encode",
  "tk-serialize",
 ]

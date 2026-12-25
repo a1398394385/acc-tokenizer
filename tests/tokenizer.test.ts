@@ -16,6 +16,10 @@ const ALL_FAMILIES: readonly AccTokenizerFamily[] = [
   'qwen',
   'minimax',
   'grok',
+  'gemma',
+  'llama',
+  'seed',
+  'step',
   'claude',
   'gpt-o200k',
   'gpt-cl100k',
@@ -35,6 +39,13 @@ describe('resolveFamily', () => {
     expect(resolveFamily('minimax/MiniMax-M4')).toBe('minimax')
     expect(resolveFamily('grok-4')).toBe('grok')
     expect(resolveFamily('x-ai/grok-2-1212')).toBe('grok')
+    expect(resolveFamily('google/gemini-2.5-pro')).toBe('gemma')
+    expect(resolveFamily('gemma-3-27b-it')).toBe('gemma')
+    expect(resolveFamily('meta-llama/Llama-3.3-70B-Instruct')).toBe('llama')
+    expect(resolveFamily('llama-4-scout')).toBe('llama')
+    expect(resolveFamily('ByteDance-Seed/Seed-OSS-36B-Instruct')).toBe('seed')
+    expect(resolveFamily('doubao-1.5-pro')).toBe('seed')
+    expect(resolveFamily('stepfun-ai/Step-3.5-Flash')).toBe('step')
     expect(resolveFamily('anthropic/claude-sonnet-4')).toBe('claude')
     expect(resolveFamily('gpt-3.5-turbo')).toBe('gpt-cl100k')
     expect(resolveFamily('gpt-4')).toBe('gpt-cl100k')
@@ -53,7 +64,7 @@ describe('resolveFamily', () => {
     expect(resolveFamily(undefined)).toBeNull()
     expect(resolveFamily('')).toBeNull()
     expect(resolveFamily('   ')).toBeNull()
-    expect(resolveFamily('custom/local-llama')).toBeNull()
+    expect(resolveFamily('custom/local-foo')).toBeNull()
     expect(resolveFamily('mistral-large')).toBeNull()
   })
 })
